@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17161b"><link rel="manifest" href="manifest.webmanifest">
+<title>AFTERHOURS</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><small>YOUR DIGITAL UNIVERSE</small><h1 id="brand">AFTERHOURS<span>.</span></h1></div><button id="avatarButton" class="avatar">✳</button></header>
+<nav id="nav">
+<button data-page="home" class="active">⌂<small>Home</small></button><button data-page="music">♫<small>Music</small></button><button data-page="saved">▧<small>Saved</small></button><button data-page="profile">✳<small>Profile</small></button><button data-page="settings">⚙<small>Settings</small></button>
+</nav>
+<main>
+<section id="home" class="page active"><p class="eyebrow">YOUR SPACE</p><h2>A little bit of everything.</h2>
+<div class="card"><p class="eyebrow">NOW PLAYING</p><div class="track"><div class="art">♫</div><div><b id="homeSong">No track selected</b><small id="homeArtist">Connect Spotify to get started</small></div></div><button class="primary" data-go="music">OPEN MUSIC PLAYER</button></div>
+<div class="grid"><button class="card" data-go="saved"><b>Your collections</b><small>Everything you save</small></button><button class="card" data-go="profile"><b>Your profile</b><small>Make it yours</small></button></div>
+</section>
+<section id="music" class="page"><p class="eyebrow">YOUR MUSIC ROOM</p><h2>On repeat.</h2>
+<div class="card center"><div id="vinyl" class="vinyl"><div id="recordLabel">AH</div></div><h3 id="song">Connect Spotify</h3><p id="artist" class="muted">Your music will appear here</p><div class="controls"><button id="previous">⏮</button><button id="play" class="primary">▶</button><button id="next">⏭</button></div><p id="spotifyStatus" class="muted">Not connected</p><button id="spotifyConnect" class="primary">CONNECT SPOTIFY</button></div>
+<div class="card"><b>Spotify setup</b><p class="muted">A real Spotify connection needs your own Spotify Developer app Client ID and an approved redirect address. Playback through Spotify's Web Playback SDK requires Spotify Premium.</p></div>
+</section>
+<section id="saved" class="page"><p class="eyebrow">YOUR ARCHIVE</p><h2>Collections.</h2><div class="card"><label>NEW COLLECTION<input id="collectionName" placeholder="e.g. songs for rainy days"></label><button id="addCollection" class="primary">ADD COLLECTION</button><div id="collections"></div></div>
+<div class="card"><b>Saved links</b><label>Spotify profile / playlist<input id="spotifyLink" placeholder="https://open.spotify.com/..."></label><label>Pinterest profile<input id="pinterestLink" placeholder="https://pinterest.com/..."></label><button id="saveLinks" class="primary">SAVE LINKS</button><div id="linksStatus" class="muted"></div></div></section>
+<section id="profile" class="page"><p class="eyebrow">YOUR IDENTITY</p><h2>Your profile.</h2>
+<div class="card profileCard"><div id="bigAvatar" class="avatar large">✳</div><div><b id="displayName">Your name</b><small id="displayPronouns">Pronouns not set</small></div></div>
+<div class="card"><label>PROFILE PHOTO<input type="file" id="photo" accept="image/*"></label><button id="removePhoto" class="secondary">REMOVE PHOTO</button>
+<label>DISPLAY NAME<input id="name" placeholder="Your name"></label><label>GENDER IDENTITY<input id="gender" placeholder="Optional"></label>
+<label>PRONOUNS (SELECT ANY)</label><div class="chips" id="pronounChips"></div><label>CUSTOM PRONOUNS / NEOPRONOUNS<input id="customPronouns" placeholder="xe/xem, ze/zir, fae/faer"></label><label>PROFILE VISIBILITY<select id="privacy"><option>Private</option><option>Friends only</option><option>Public</option></select></label><button id="saveProfile" class="primary">SAVE PROFILE</button></div></section>
+<section id="settings" class="page"><p class="eyebrow">MAKE IT YOURS</p><h2>Settings.</h2><div class="card"><b>Accent colour</b><div class="chips"><button class="swatch" data-colour="#b99acb" aria-label="Plum"></button><button class="swatch" data-colour="#83a8bd" aria-label="Blue"></button><button class="swatch" data-colour="#bd777c" aria-label="Rust"></button><button class="swatch" data-colour="#8eaa8b" aria-label="Sage"></button><button class="swatch" data-colour="#c3a66d" aria-label="Ochre"></button></div><label>APP NAME<input id="appName" value="AFTERHOURS"></label><button id="saveSettings" class="primary">SAVE SETTINGS</button></div>
+<div class="card"><b>Account connections</b><p class="muted">Spotify and Pinterest sign-in require developer app registration and secure OAuth configuration. Never paste passwords or client secrets into this page.</p><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">Spotify Developer Dashboard ↗</a><a href="https://developers.pinterest.com/" target="_blank" rel="noreferrer">Pinterest Developers ↗</a></div>
+<div class="card"><b>Your data</b><p class="muted">Your profile, photo, theme and collections are stored in this browser on this device. Export a backup before clearing browser data.</p><button id="export" class="secondary">EXPORT MY DATA</button><button id="reset" class="secondary">RESET APP DATA</button><p id="storageStatus" class="muted"></p></div></section>
+</main><div id="toast" role="status"></div><script src="app.js"></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>
+</body></html>

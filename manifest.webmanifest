@@ -1,0 +1,9 @@
+{
+  "name": "AFTERHOURS",
+  "short_name": "AFTERHOURS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#17161b",
+  "theme_color": "#17161b",
+  "icons": []
+}
